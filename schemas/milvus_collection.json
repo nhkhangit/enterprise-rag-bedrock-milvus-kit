@@ -1,0 +1,18 @@
+{
+  "collection_name": "enterprise_knowledge_chunks",
+  "description": "Multi-department enterprise knowledge base with scalar ACL filtering and HNSW vector index",
+  "fields": [
+    { "name": "chunk_id", "dtype": "VARCHAR", "max_length": 64, "is_primary": true },
+    { "name": "doc_id", "dtype": "VARCHAR", "max_length": 64 },
+    { "name": "department_acl", "dtype": "VARCHAR", "max_length": 64 },
+    { "name": "source_type", "dtype": "VARCHAR", "max_length": 16 },
+    { "name": "text", "dtype": "VARCHAR", "max_length": 4096 },
+    { "name": "embedding", "dtype": "FLOAT_VECTOR", "dim": 1024 }
+  ],
+  "index": {
+    "field_name": "embedding",
+    "index_type": "HNSW",
+    "metric_type": "COSINE",
+    "params": { "M": 16, "efConstruction": 200 }
+  }
+}
