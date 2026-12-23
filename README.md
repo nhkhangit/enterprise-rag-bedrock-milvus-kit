@@ -23,6 +23,8 @@ flowchart LR
 - **Hybrid RRF + Reranking:** Combines semantic similarity with exact lexical term hits, followed by top-N reranking.
 - **Multi-Model Gateway & Eval Loop:** Routes by latency/reasoning mode and tracks citation hit rates alongside user feedback scores.
 
+For a comparison using the same retrieval stages, see the [PostgreSQL and pgvector hybrid search walkthrough (Vietnamese)](https://sa.geometal.store/lessons/hybrid-search-rag-postgresql-pgvector-hnsw-bm25-reranking). Follow one query through the access filter, rank fusion and reranker. Where would you measure how many permitted results survived?
+
 ## Quick Verification
 
 ```bash
